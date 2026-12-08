@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Website & app development — Warmly</title>
-<meta name="description" content="Small websites, landing pages and one-file apps from €10. Fast delivery, clean code, no monthly fees.">
+<title>Services — bug fixes, Python automation, Telegram bots — Warmly</title>
+<meta name="description" content="Three services on Gumroad: bug hunt $49/hour, Telegram bot in 48 hours $99, Python automation sprint $149. Plus small websites and landing pages from €10.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23ec7a4c'/%3E%3C/svg%3E">
@@ -18,7 +18,7 @@
   h1 { font-size: 54px; line-height: 1.02; letter-spacing: -2.4px; margin: 0; max-width: 760px; }
   .lead { font-size: 17px; line-height: 1.6; color: #6b5d84; max-width: 560px; margin-top: 18px; }
   .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 30px; }
-  .card { background: #fff; border-radius: 22px; padding: 22px; box-shadow: 0 24px 44px -38px rgba(120,60,40,.8); }
+  .card, .pkg { background: #fff; border-radius: 22px; padding: 22px; box-shadow: 0 24px 44px -38px rgba(120,60,40,.8); }
   .card.best { outline: 2px solid #2c2340; }
   .tag { font-size: 11px; font-weight: 900; letter-spacing: 1px; color: #c98a3c; text-transform: uppercase; }
   .price { font-size: 38px; font-weight: 900; letter-spacing: -1.6px; margin: 10px 0 4px; }
@@ -47,25 +47,72 @@
 
 <main class="wrap">
   <section class="hero">
-    <div class="tag">Websites · Landing pages · Small apps</div>
+    <div class="tag">Bug fixes · Automation · Bots · Websites</div>
     <h1>We build the page your product deserves</h1>
-    <p class="lead">A one-page site, a landing page or a small offline app — from €10. Delivered in days, not months. No subscriptions, the files are yours.</p>
+    <p class="lead">Three service offers are already on Gumroad with card payment — bug hunt, Python automation, a Telegram bot in 48 hours. Below them: a one-page site, a landing page or a small offline app from €10, ordered in the bot.</p>
   </section>
 
+  <section id="gumroad-services">
+    <h2 style="margin-top:34px;font-size:28px;letter-spacing:-1px">Buy right now on Gumroad</h2>
+    <p class="lead" style="margin-top:10px">Prices and scope are exactly as on the Gumroad product card. Payment and confirmation happen on Gumroad, the work starts after it.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="tag">Bug fix · hourly</div>
+        <div class="price">$49 <small>per hour</small></div>
+        <div style="font-weight:800;font-size:15.5px;line-height:1.35;margin-top:6px">Bug Hunt / Rescue — find why your script stopped working ($49/hour)</div>
+        <ul>
+          <li>I find the real cause, not the symptom — the fix plus a check so it fails loudly next time.</li>
+          <li>Typical jobs: a Python or bash script crashes or hangs, a bot stops replying, a scraper broke after a site change, cron runs in the wrong timezone.</li>
+          <li>A one-page note of what broke and why.</li>
+          <li>$49 per hour, minimum 1 hour. Fixed quote for medium jobs after a 15-minute review.</li>
+        </ul>
+        <a class="btn" href="https://voluiko.gumroad.com/l/amovym" target="_blank" rel="noopener">Buy on Gumroad — $49</a>
+      </div>
+      <div class="card">
+        <div class="tag">Bots · 48 hours</div>
+        <div class="price">$99 <small>one bot</small></div>
+        <div style="font-weight:800;font-size:15.5px;line-height:1.35;margin-top:6px">Telegram Bot in 48 Hours — working bot, hosted, with source code</div>
+        <ul>
+          <li>Working bot, built in 48 hours.</li>
+          <li>Hosted — the bot runs without your server.</li>
+          <li>Source code included.</li>
+        </ul>
+        <a class="btn" href="https://voluiko.gumroad.com/l/qmkyxi" target="_blank" rel="noopener">Buy on Gumroad — $99</a>
+      </div>
+      <div class="card best">
+        <div class="tag">Automation · one pipeline</div>
+        <div class="price">$149 <small>first pipeline</small></div>
+        <div style="font-weight:800;font-size:15.5px;line-height:1.35;margin-top:6px">Python Automation Sprint — scrape, clean, schedule, report</div>
+        <ul>
+          <li>Python 3 script, no install, one command to run.</li>
+          <li>Scraper with retry and HTML-change alerts.</li>
+          <li>Clean spreadsheet out (CSV + Google Sheets ready).</li>
+          <li>Cron/scheduler setup on your VPS or my hosting.</li>
+          <li>Run guide in plain language.</li>
+          <li>Extra pipeline or data source: $79 each. If a page changes and the scraper breaks in the first 30 days — I fix it free.</li>
+        </ul>
+        <a class="btn gold" href="https://voluiko.gumroad.com/l/ufrnbd" target="_blank" rel="noopener">Buy on Gumroad — $149</a>
+      </div>
+    </div>
+  </section>
+
+  <h2 style="margin-top:44px;font-size:28px;letter-spacing:-1px">Websites &amp; landing pages — ordered in the bot</h2>
+  <p class="lead" style="margin-top:10px">Small fixed-scope builds. Write in the bot, we confirm the price and the date.</p>
+
   <section class="grid">
-    <div class="card">
+    <div class="pkg">
       <div class="tag">Starter</div>
       <div class="price">€10 <small>one page</small></div>
       <ul><li>One-page site, mobile ready</li><li>Your text and photos</li><li>Delivery in 2–3 days</li><li>Source files included</li></ul>
       <a class="btn" href="https://t.me/WarmlyShopBot?start=services">Order starter</a>
     </div>
-    <div class="card best">
+    <div class="pkg">
       <div class="tag">Most picked</div>
       <div class="price">€29 <small>landing page</small></div>
       <ul><li>Landing page with sections</li><li>Forms and payment button</li><li>Delivery in 3–5 days</li><li>Two rounds of changes</li></ul>
       <a class="btn gold" href="https://t.me/WarmlyShopBot?start=services">Order landing</a>
     </div>
-    <div class="card">
+    <div class="pkg">
       <div class="tag">App</div>
       <div class="price">€59 <small>small app</small></div>
       <ul><li>Offline one-file web app</li><li>Your data stays local</li><li>Delivery in 5–7 days</li><li>Source files included</li></ul>
@@ -89,6 +136,6 @@
   </section>
 </main>
 
-<footer><div class="wrap">Warmly Store · Websites and apps from €10 · order in @WarmlyShopBot</div></footer>
+<footer><div class="wrap">Warmly Store · Services on Gumroad · Websites from €10 in @WarmlyShopBot</div></footer>
 </body>
 </html>
