@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekly OS — your whole week on one Notion page | Warmly</title>
+<meta name="description" content="Weekly OS: four connected Notion databases, a 10-minute Monday setup and a 20-minute Friday review. One-time $12. Instant download on Gumroad.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Georgia&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#15120f;--cream:#f6efe4;--paper:#fffdf8;--accent:#e8683a;--accent-ink:#1f1009;--muted:#6d6257;--line:#e3d8c8;--green:#2e7d4f;--radius:22px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--cream);color:var(--ink);line-height:1.5}
+a{color:inherit}.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+.top{position:sticky;top:0;z-index:20;background:rgba(246,239,228,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+.brand{font-weight:900;font-size:22px;letter-spacing:-.03em;text-decoration:none}.brand span{color:var(--accent)}
+.nav nav{display:flex;gap:22px;flex-wrap:wrap}.nav nav a{text-decoration:none;font-weight:600;font-size:14px;color:#3e362e}.nav nav a:hover{color:var(--accent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:14px 24px;font-weight:800;font-size:15px;text-decoration:none;border:2px solid var(--ink);transition:transform .15s ease}
+.btn:hover{transform:translateY(-1px)}.btn.small{padding:9px 16px;font-size:13px}.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}.btn.dark{background:var(--ink);color:#fff}.btn.ghost{background:transparent;color:var(--ink)}.btn.ghost:hover{background:#fff}
+.hero{padding:48px 0 34px}.two{display:grid;grid-template-columns:1.08fr .92fr;gap:44px;align-items:center}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--accent);text-transform:uppercase;margin-bottom:14px}
+h1{font-size:clamp(38px,5.4vw,68px);line-height:1.02;letter-spacing:-.035em;margin:0 0 18px;font-weight:900}h1 em{font-style:normal;color:var(--accent)}
+.lead{font-size:19px;color:#40372f;max-width:600px;margin:0 0 24px}.cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0}.chips li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 13px;font-size:13px;font-weight:600;color:#4a4037}
+.hero-art img{width:100%;height:auto;border-radius:30px;display:block;box-shadow:0 26px 50px rgba(40,25,10,.18)}
+section{padding:30px 0}.kicker{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+h2{font-size:clamp(28px,3.6vw,46px);line-height:1.06;letter-spacing:-.03em;margin:0 0 14px;font-weight:900}
+.sub{font-size:18px;color:var(--muted);max-width:720px;margin:0 0 26px}
+.problem{background:var(--ink);color:#f8f1e6;border-radius:34px;padding:44px;margin:26px auto;max-width:1092px}
+.problem .kicker{color:#ffa27b}.problem h2{color:#fff}.problem p{color:#c9bfb2;font-size:18px;max-width:760px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}.three div{border:1px solid #37312a;border-radius:18px;padding:18px}.three b{display:block;font-size:22px;margin-bottom:4px;color:#fff}.three span{color:#b8ac9c;font-size:14px}
+.grid6{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:22px}.card .tag{font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--accent);text-transform:uppercase}.card h3{font-size:20px;margin:8px 0 8px;letter-spacing:-.01em}.card p{margin:0;color:var(--muted);font-size:15px}.card .big{font-size:34px;font-weight:900;letter-spacing:-.03em;line-height:1}
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:st}.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;position:relative}.step:before{counter-increment:st;content:"0" counter(st);font-weight:900;font-size:14px;color:var(--accent);letter-spacing:.08em}.step h3{margin:8px 0 6px;font-size:20px}.step p{margin:0;color:var(--muted);font-size:15px}
+.gallery-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;align-items:start}.page{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 10px 24px rgba(50,35,15,.08)}.page img{width:100%;height:auto;display:block}.cap{font-size:12px;color:var(--muted);padding:8px 10px;text-align:center}
+.honest{display:grid;grid-template-columns:1fr 1fr;gap:16px}.box{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:24px}.box h3{margin:0 0 10px;font-size:20px}.box ul{margin:0;padding-left:20px;color:#463c33}.box li{margin-bottom:6px}
+.price-band{background:linear-gradient(135deg,#1a1511,#2b2119);color:#fbf4e9;border-radius:32px;padding:42px;display:grid;grid-template-columns:1.25fr .75fr;gap:26px;align-items:center}.price-band h2{color:#fff;margin-bottom:8px}.price-band p{color:#c7bbad;margin:0;max-width:600px}.price{font-size:64px;font-weight:900;letter-spacing:-.04em;line-height:1}.price small{font-size:16px;font-weight:600;color:#c7bbad;letter-spacing:0}
+.faq details{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:10px}.faq summary{font-weight:700;cursor:pointer}.faq p{margin:10px 0 0;color:var(--muted)}
+footer{background:var(--ink);color:#bfb4a6;padding:34px 0;margin-top:20px}footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:14px}footer a{color:#fff;text-decoration:none;margin-right:16px}
+@media(max-width:900px){.two{grid-template-columns:1fr}.grid6,.three,.steps3{grid-template-columns:1fr 1fr}.gallery-grid{grid-template-columns:repeat(3,1fr)}.price-band,.honest{grid-template-columns:1fr}}
+@media(max-width:560px){.grid6,.three,.steps3,.gallery-grid{grid-template-columns:1fr}.nav nav{display:none}.problem,.price-band{padding:26px;border-radius:26px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap nav">
+  <a class="brand" href="index.html">Warmly<span>.</span></a>
+  <nav><a href="weekly-os.html">Weekly OS</a><a href="shop.html">Shop</a><a href="starter.html">Free starter kit</a></nav>
+  <a class="btn small dark" href="https://voluiko.gumroad.com/l/vofjl" target="_blank" rel="noopener">Get it — $12</a>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap two">
+  <div>
+    <div class="eyebrow">NOTION TEMPLATE · V2.0 · INSTANT DOWNLOAD</div>
+    <h1>Your whole week on <em>one Notion page.</em></h1>
+    <p class="lead">Weekly OS gives you four connected databases — plan, focus, content and review — plus a 10-minute Monday setup and a 20-minute Friday close. No extra apps, no subscriptions, no Notion automation.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://voluiko.gumroad.com/l/vofjl" target="_blank" rel="noopener">Get Weekly OS — $12</a>
+      <a class="btn ghost" href="#inside">See what's inside</a>
+    </div>
+    <ul class="chips"><li>4 databases</li><li>45-minute focus method</li><li>Three example weeks</li><li>One-time $12</li></ul>
+  </div>
+  <div class="hero-art"><img src="img/w_vofjl.jpg" alt="Weekly OS — product cover"></div>
+</div></section>
+
+<div class="wrap"><div class="problem">
+  <div class="kicker">The problem</div>
+  <h2>You don't need another planner.<br>You need your week on one page.</h2>
+  <p>Monday starts with six tabs, three lists and zero plan. A to-do list is not a plan. A calendar is not a plan either. A plan says what the week is, what will not happen and when you will look at it again.</p>
+  <div class="three">
+    <div><b>Plan</b><span>weekly blocks with a real start and end</span></div>
+    <div><b>Focus</b><span>sessions with minutes, outcome and distractions</span></div>
+    <div><b>Ship</b><span>a content pipeline and a Sunday reset</span></div>
+  </div>
+</div></div>
+
+<section id="inside"><div class="wrap">
+  <div class="kicker">What's inside</div>
+  <h2>Six files. One system. Everything connects.</h2>
+  <p class="sub">A full guide PDF, four ready-to-import Notion databases and a six-step setup file — the exact stack I use to run a week.</p>
+  <div class="grid6">
+    <div class="card"><div class="tag">Full guide · PDF</div><div class="big">1</div><h3>Notion Weekly OS guide</h3><p>Setup in six steps, the week itself, the Friday review and three full example weeks: launch, catch-up and low-energy.</p></div>
+    <div class="card"><div class="tag">Database 1 · CSV</div><div class="big">28</div><h3>Weekly Plan</h3><p>Seven days × four blocks — deep work, admin, content and review. Every row has start, end, task, project, energy and status.</p></div>
+    <div class="card"><div class="tag">Database 2 · CSV</div><div class="big">21</div><h3>Focus Tracker</h3><p>A log for each focus session: minutes, project, outcome, distractions and a 1–5 score. One session is 25–50 minutes with one outcome.</p></div>
+    <div class="card"><div class="tag">Database 3 · CSV</div><div class="big">24</div><h3>Content Board</h3><p>A content pipeline: idea → draft → scheduled → published, with channel, format, hook, publish date and repurpose target.</p></div>
+    <div class="card"><div class="tag">Database 4 · CSV</div><div class="big">12</div><h3>Weekly Review</h3><p>Twelve weeks of the questions that close a week: what shipped, what slipped, lessons and next week's one thing.</p></div>
+    <div class="card"><div class="tag">Setup · MD</div><div class="big">6</div><h3>Start Here</h3><p>Six exact steps: create one page, import the four CSVs, delete the example rows, add four views, add the Sunday reset, pin it.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="kicker">How it works</div>
+  <h2>Set up once in about 15 minutes.</h2>
+  <p class="sub">Free Notion account, four imports, no coding. The CSVs are plain UTF-8 — they also open in Excel, Google Sheets and Numbers.</p>
+  <div class="steps3">
+    <div class="step"><h3>Create one page</h3><p>New page → name it <b>Weekly OS</b>. Everything lives inside this one page.</p></div>
+    <div class="step"><h3>Import four CSVs</h3><p>Type <b>/csv</b> → Import CSV, one file at a time: Plan, Focus, Content Board, Review. Notion turns the first row into columns.</p></div>
+    <div class="step"><h3>Add views &amp; pin</h3><p>Delete the example rows, add "This week", "Today", "Focus this week" and "Pipeline", then pin Weekly OS to Favourites.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="kicker">Real pages from the guide</div>
+  <h2>Look inside before you buy.</h2>
+  <p class="sub">Five actual pages from <b>Notion_Weekly_OS.pdf</b> — the cover, the setup, the week at a glance, the four databases and the review.</p>
+  <div class="gallery-grid">
+    <figure class="page" style="margin:0"><img src="img/w_vofjl_p1.png" alt="Weekly OS guide — cover and contents" loading="lazy"><figcaption class="cap">Cover &amp; contents</figcaption></figure>
+    <figure class="page" style="margin:0"><img src="img/w_vofjl_p2.png" alt="Weekly OS guide — what this is and setup" loading="lazy"><figcaption class="cap">Setup in six steps</figcaption></figure>
+    <figure class="page" style="margin:0"><img src="img/w_vofjl_p3.png" alt="Weekly OS guide — the week at a glance" loading="lazy"><figcaption class="cap">The week at a glance</figcaption></figure>
+    <figure class="page" style="margin:0"><img src="img/w_vofjl_p4.png" alt="Weekly OS guide — focus tracker, content board, weekly review" loading="lazy"><figcaption class="cap">The four databases</figcaption></figure>
+    <figure class="page" style="margin:0"><img src="img/w_vofjl_p5.png" alt="Weekly OS guide — example weeks and troubleshooting" loading="lazy"><figcaption class="cap">Example weeks &amp; fixes</figcaption></figure>
+  </div>
+</div></section>
+
+<section><div class="wrap honest">
+  <div class="box"><h3>What you get</h3><ul>
+    <li>Notion_Weekly_OS.pdf — full guide, three example weeks</li>
+    <li>Weekly_Plan.csv — 28 rows, 7 days × 4 blocks</li>
+    <li>Focus_Tracker.csv — 21 focus sessions with outcomes</li>
+    <li>Content_Board.csv — 24 post ideas with hooks &amp; statuses</li>
+    <li>Weekly_Review.csv — 12 weeks of review questions</li>
+    <li>Start_Here.md — six exact setup steps</li>
+  </ul></div>
+  <div class="box"><h3>What is not included</h3><ul>
+    <li>No Notion automation, paid integrations or API</li>
+    <li>It is a page structure plus four databases — nothing that needs a subscription</li>
+    <li>A free Notion account is enough</li>
+    <li>Personal licence: use it for your own work and client work; do not resell or redistribute the files</li>
+  </ul></div>
+</div></section>
+
+<section><div class="wrap"><div class="price-band">
+  <div><h2>Ready for a calmer Monday?</h2><p>Instant download on Gumroad. One payment, your files arrive by email right after checkout. Works on Notion's free plan.</p></div>
+  <div style="text-align:left"><div class="price">$12 <small>one-time</small></div><div class="cta" style="margin:16px 0 0"><a class="btn primary" href="https://voluiko.gumroad.com/l/vofjl" target="_blank" rel="noopener">Get Weekly OS on Gumroad</a></div></div>
+</div></div></section>
+
+<section><div class="wrap faq">
+  <div class="kicker">Questions</div>
+  <h2>Before you press buy.</h2>
+  <details open><summary>Do I need a paid Notion plan?</summary><p>No. A free Notion account is enough — and about 15 minutes.</p></details>
+  <details><summary>What exactly is in the download?</summary><p>One guide PDF, four CSV databases, one Start Here file (and the same files packed in a ZIP). The numbers are on the page: 28 plan rows, 21 focus rows, 24 content ideas, 12 review weeks.</p></details>
+  <details><summary>How do I receive the files?</summary><p>You buy on Gumroad; the files arrive by email right after payment. One-time payment — no subscription.</p></details>
+  <details><summary>Can I use it with a client?</summary><p>Yes — the licence covers your own work and client work. Reselling or redistributing the files is not allowed.</p></details>
+  <details><summary>Not ready yet?</summary><p>Start with the <a href="starter.html">free starter kit</a> — it includes a one-page Weekly Reset checklist.</p></details>
+</div></section>
+</main>
+
+<footer><div class="wrap"><div><a href="index.html">Warmly</a><a href="shop.html">Shop</a><a href="starter.html">Free starter kit</a><a href="https://t.me/WarmlyShopBot" target="_blank" rel="noopener">@WarmlyShopBot</a></div><div>Simple digital systems. Instant download. Questions? <a href="https://t.me/WarmlyShopBot" target="_blank" rel="noopener">Message the bot</a>.</div></div></footer>
+</body>
+</html>
