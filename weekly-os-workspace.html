@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekly OS 2.1 — Workspace: plan, focus, ship in your browser | Warmly</title>
+<meta name="description" content="Weekly OS 2.1 Workspace: a working planner in one offline file — plan board, focus timer, content pipeline and Friday review — plus the Notion kit (guide + 4 CSV databases). $19 via @WarmlyShopBot.">
+<style>
+:root{--cream:#faf4ea;--ink:#1c1712;--muted:#7a6d5f;--line:#e8ddcd;--card:#fffdf8;--accent:#c2542c;--accent-soft:#fbe9df;--r:22px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:750}
+.brand i{width:38px;height:38px;border-radius:12px;background:var(--ink);color:#fbf4e9;display:grid;place-items:center;font-family:Georgia,serif;font-style:normal;font-size:20px}
+.nav nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.nav nav a{text-decoration:none;font-size:14px;font-weight:650;padding:8px 13px;border-radius:999px;color:var(--muted)}
+.nav nav a:hover{color:var(--ink)}
+.btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:999px;padding:13px 24px;font-size:15px;border:1px solid transparent}
+.btn.primary{background:var(--ink);color:#fbf4e9}
+.btn.primary:hover{background:#3a2c21}
+.btn.ghost{border-color:var(--line);background:var(--card)}
+.btn.ghost:hover{border-color:var(--ink)}
+.btn.small{padding:9px 16px;font-size:13.5px}
+.hero{display:grid;grid-template-columns:1.02fr .98fr;gap:34px;align-items:center;padding:26px 0 46px}
+.eyebrow{display:inline-block;font-size:12px;font-weight:750;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:5px 12px}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:54px;line-height:1.06;letter-spacing:-.02em;margin:16px 0 14px}
+h1 em{font-style:italic;color:var(--accent)}
+.lead{font-size:18px;color:#40352b;margin:0 0 22px;max-width:560px}
+.cta{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chips{display:flex;gap:8px;flex-wrap:wrap;list-style:none;padding:0;margin:22px 0 0}
+.chips li{font-size:13px;font-weight:650;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 13px;color:#4b3f33}
+.shot{border-radius:18px;border:1px solid var(--line);box-shadow:0 24px 60px rgba(60,40,20,.16);overflow:hidden;background:#fff}
+.shot img{width:100%;height:auto}
+.shot figcaption{font-size:12.5px;color:var(--muted);padding:9px 14px;border-top:1px solid var(--line);background:var(--card)}
+section{padding:38px 0}
+.kicker{font-size:12px;font-weight:750;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+h2{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:36px;line-height:1.12;letter-spacing:-.01em;margin:0 0 10px}
+.sub{color:var(--muted);max-width:720px;margin:0 0 24px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.card .num{width:34px;height:34px;border-radius:11px;background:var(--ink);color:#fbf4e9;display:grid;place-items:center;font-weight:750;font-size:15px;margin-bottom:12px}
+.card h3{font-size:17px;margin:0 0 6px;letter-spacing:-.01em}
+.card p{margin:0;color:var(--muted);font-size:14px}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.gallery .wide{grid-column:1 / -1}
+.gallery .tall img{max-height:560px;object-fit:cover;object-position:top}
+.stack{display:grid;gap:10px}
+.file{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 14px;font-size:14px}
+.file b{font-weight:700}
+.file .tag{flex:0 0 auto;font-size:11px;font-weight:750;letter-spacing:.04em;text-transform:uppercase;border-radius:7px;padding:2px 8px;background:var(--accent-soft);color:var(--accent);margin-top:2px}
+.file.new .tag{background:#1c1712;color:#fbf4e9}
+.file small{display:block;color:var(--muted);font-size:12.5px}
+.steps{counter-reset:s;display:grid;gap:12px}
+.step{display:flex;gap:14px;align-items:flex-start}
+.step .n{counter-increment:s;flex:0 0 auto;width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fbf4e9;display:grid;place-items:center;font-weight:750;font-size:14px}
+.step .n::before{content:counter(s)}
+.step p{margin:3px 0 0;color:#40352b;font-size:15px}
+.buy{background:linear-gradient(135deg,#1c1712,#33261b);color:#fbf4e9;border-radius:28px;padding:34px 34px;display:grid;grid-template-columns:1.25fr .75fr;gap:26px;align-items:center}
+.buy h2{color:#fff}
+.buy p{color:#d8c9b8;margin:0}
+.buy .price{font-family:Georgia,serif;font-size:52px;line-height:1}
+.buy .price small{font-family:Inter,system-ui,sans-serif;font-size:14px;color:#d8c9b8;font-weight:500}
+.buy .btn.primary{background:#fbf4e9;color:#1c1712}
+.buy .note{font-size:12.5px;color:#b9a895;margin-top:12px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.box h3{font-size:16px;margin:0 0 10px}
+.box ul{margin:0;padding-left:18px;color:#40352b;font-size:14px}
+.box li{margin-bottom:6px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:8px}
+.faq summary{font-weight:700;cursor:pointer;font-size:15px}
+.faq p{margin:8px 0 0;color:var(--muted);font-size:14.5px}
+footer{border-top:1px solid var(--line);padding:26px 0 44px;color:var(--muted);font-size:13.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+@media(max-width:960px){.hero{grid-template-columns:1fr;gap:24px}h1{font-size:42px}.four{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.gallery{grid-template-columns:1fr}.buy{grid-template-columns:1fr;padding:26px}}
+@media(max-width:560px){h1{font-size:34px}h2{font-size:28px}.four{grid-template-columns:1fr}.nav nav a:not(.btn){display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="nav">
+    <a class="brand" href="index.html"><i>W</i> Warmly · Weekly OS</a>
+    <nav>
+      <a href="weekly-os.html">Notion kit — $12</a>
+      <a href="starter.html">Free starter kit</a>
+      <a class="btn primary small" href="https://t.me/WarmlyShopBot?start=weeklyos" target="_blank" rel="noopener">Get Workspace — $19</a>
+    </nav>
+  </header>
+</div>
+
+<div class="wrap">
+  <section class="hero" style="padding-top:14px">
+    <div>
+      <span class="eyebrow">New · version 2.1 · browser workspace</span>
+      <h1>Your whole week,<br>in <em>one browser tab.</em></h1>
+      <p class="lead">Weekly OS started as four Notion databases. Version 2.1 adds the part that was missing: a working planner that does the tracking for you — plan board, focus timer, content pipeline and Friday review in one file that opens offline.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://t.me/WarmlyShopBot?start=weeklyos" target="_blank" rel="noopener">Get Weekly OS 2.1 — $19</a>
+        <a class="btn ghost" href="#inside">What's inside</a>
+      </div>
+      <ul class="chips">
+        <li>Runs without Notion</li>
+        <li>Works offline</li>
+        <li>No subscription</li>
+        <li>8 files · one download</li>
+      </ul>
+    </div>
+    <figure class="shot" style="margin:0">
+      <img src="img/app/weekly_os_plan.png" alt="Weekly OS Workspace — Plan tab: seven day columns with time-blocked tasks, done checkboxes and weekly stats">
+      <figcaption>The Plan tab: seven days, time-blocked tasks, tick them off as you go.</figcaption>
+    </figure>
+  </section>
+</div>
+
+<div class="wrap">
+  <section>
+    <div class="kicker">What's new in 2.1</div>
+    <h2>Four tools that talk to each other.</h2>
+    <p class="sub">Everything lives in one HTML file. Double-click it in Chrome, Edge, Safari or Firefox — nothing to install, no account, no server. The week you plan, the sessions you focus and the posts you publish feed the Friday review automatically.</p>
+    <div class="four">
+      <div class="card"><div class="num">1</div><h3>Plan</h3><p>Add time-blocked tasks to any day, tag the kind of work and its energy, tick them off. Totals update at the top: blocks done, focus minutes, posts published.</p></div>
+      <div class="card"><div class="num">2</div><h3>Focus</h3><p>A 15/25/50/90-minute timer. When a session finishes it is logged to today's date with the project name; add outcome and a 1–5 score afterwards.</p></div>
+      <div class="card"><div class="num">3</div><h3>Content</h3><p>An idea pipeline: Idea → Draft → Scheduled → Published. Each card keeps the channel, the format and the hook that goes with it.</p></div>
+      <div class="card"><div class="num">4</div><h3>Review</h3><p>Five questions on Friday. Shipped, slipped, lesson, next week's one thing — with the week's real numbers filled in from your own data.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="kicker">Look inside</div>
+    <h2>Real screens, real data.</h2>
+    <p class="sub">Screenshots of the app filled with the sample week from the kit — 28 plan blocks, 9 focus sessions, 24 content ideas. Nothing is a mockup.</p>
+    <div class="gallery">
+      <figure class="shot" style="margin:0"><img src="img/app/weekly_os_focus.png" alt="Weekly OS Workspace — Focus tab: 25 minute timer and the week's session log"><figcaption>Focus: a timer that writes its own log.</figcaption></figure>
+      <figure class="shot tall" style="margin:0"><img src="img/app/weekly_os_content.png" alt="Weekly OS Workspace — Content board with Idea, Draft, Scheduled and Published columns"><figcaption>Content board: move a card by changing its status.</figcaption></figure>
+      <figure class="shot wide" style="margin:0"><img src="img/app/weekly_os_review.png" alt="Weekly OS Workspace — Friday review with automatic numbers and four written questions"><figcaption>Friday review: the numbers are already filled in.</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="inside">
+    <div class="kicker">What you get</div>
+    <h2>Eight files. One system.</h2>
+    <p class="sub">The Workspace edition includes everything from the $12 Notion kit, plus the working app.</p>
+    <div class="two">
+      <div class="stack">
+        <div class="file new"><span class="tag">New</span><div><b>Weekly_OS_Workspace.html</b> — the working app: Plan, Focus, Content, Review. Saves in your browser, Export/Import JSON backup, Print to PDF.</div></div>
+        <div class="file"><span class="tag">Guide</span><div><b>Notion_Weekly_OS.pdf</b><small>Full guide: setup, the week, the review, three example weeks.</small></div></div>
+        <div class="file"><span class="tag">CSV</span><div><b>Weekly_Plan.csv</b><small>28 rows — 7 days × 4 blocks: deep work, admin, content, review.</small></div></div>
+        <div class="file"><span class="tag">CSV</span><div><b>Focus_Tracker.csv</b><small>21 focus sessions with outcome, distractions and a 1–5 score.</small></div></div>
+      </div>
+      <div class="stack">
+        <div class="file"><span class="tag">CSV</span><div><b>Content_Board.csv</b><small>24 post ideas with channel, format, hook, status and republish target.</small></div></div>
+        <div class="file"><span class="tag">CSV</span><div><b>Weekly_Review.csv</b><small>12 weeks of the questions that close a week.</small></div></div>
+        <div class="file"><span class="tag">Setup</span><div><b>Start_Here.md</b><small>Six steps for Notion, plus the fast path for the browser app.</small></div></div>
+        <div class="file"><span class="tag">Read me</span><div><b>README.txt</b><small>What each file is, how to install both ways, licence.</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="kicker">How it works</div>
+    <h2>From download to a planned week in ten minutes.</h2>
+    <div class="two">
+      <div class="steps">
+        <div class="step"><div class="n"></div><p><b>Unzip and double-click</b> Weekly_OS_Workspace.html. It opens on the current week in your browser, offline.</p></div>
+        <div class="step"><div class="n"></div><p><b>Press "Load sample week"</b> to see how 28 blocks look, then Clear plan and add your own — or keep the structure and rewrite the tasks.</p></div>
+        <div class="step"><div class="n"></div><p><b>Work the week:</b> tick blocks, run the focus timer, move posts across the board.</p></div>
+        <div class="step"><div class="n"></div><p><b>Friday:</b> open Review, read the auto numbers, answer five questions, save. Export a JSON backup whenever you like.</p></div>
+      </div>
+      <div class="box">
+        <h3>Also includes the Notion path</h3>
+        <ul>
+          <li>Prefer Notion? Import the four CSV files as databases and follow <b>Start_Here.md</b>.</li>
+          <li>The same plan, focus, content and review structure — so you can start in the browser today and move to Notion later.</li>
+          <li>Free Notion account is enough; no automation, integrations or API required.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="buy">
+      <div>
+        <h2>Ready for a calmer Monday?</h2>
+        <p>Weekly OS 2.1 Workspace is issued as an invoice through our Telegram shop bot (manual step). Press the button, send the pre-filled message, and we reply with your invoice and delivery details.</p>
+      </div>
+      <div>
+        <div class="price">$19 <small>one-time · lifetime files</small></div>
+        <div style="margin-top:16px"><a class="btn primary" href="https://t.me/WarmlyShopBot?start=weeklyos" target="_blank" rel="noopener">Order via @WarmlyShopBot</a></div>
+        <div class="note">Just want the Notion kit? It stays $12 on <a href="weekly-os.html" style="color:#fbf4e9">its own page</a>.</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="two">
+      <div class="box">
+        <h3>Honest limits</h3>
+        <ul>
+          <li>The Workspace stores data in this browser on this device. It does not sync between devices by itself — use Export / Import to move or back up your data.</li>
+          <li>Clearing your browser data deletes the local planner unless you exported a backup.</li>
+          <li>Designed for desktop browsers first; it also opens on phones, where the seven-day grid stacks.</li>
+          <li>No cloud account, no push notifications, no Notion automation. Print gives you a clean PDF of the current view.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Questions</h3>
+        <div class="faq">
+          <details open><summary>Do I need Notion for the Workspace?</summary><p>No. The app is a single HTML file. Notion is optional — the same kit also includes the four CSV databases and the guide for Notion users.</p></details>
+          <details><summary>Is the $12 Gumroad version the same?</summary><p>No. The $12 version on Gumroad is the Notion kit from 8 December (guide, four CSVs, Start Here). Version 2.1 adds the Workspace app and is ordered via @WarmlyShopBot for $19.</p></details>
+          <details><summary>What if a file will not open?</summary><p>Message us in Telegram within 7 days with your order details — we will fix it or refund you.</p></details>
+          <details><summary>Can I use it for client work?</summary><p>Yes — use it for your own work and client work. Do not resell or redistribute the files.</p></details>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>Warmly · digital goods for people who make things.</span>
+    <span>Support: <a href="https://t.me/WarmlyShopBot">@WarmlyShopBot</a></span>
+  </div>
+</footer>
+</body>
+</html>
